@@ -1,0 +1,57 @@
+experiment:
+  name: ablation
+  seeds: [0,1,2,3,4,5,6,7,8,9]
+  k: 50
+  rho: 0.95
+  delta: 0.01
+  costs: data/costs.csv
+  oracle_ratio: 0.05
+  frames_per_win: 300
+
+datasets:
+  - { name: jackson-town-square, path: data/jackson-town-square.csv}
+  - { name: amsterdam, path: data/amsterdam.csv}
+  - { name: taipei-hires, path: data/taipei-hires.csv}
+  - { name: venice-rialto, path: data/venice-rialto.csv}
+  - { name: venice-grand-canal, path: data/venice-grand-canal.csv}
+
+
+baselines: [Ridge-NoVR-NoBFS-NoCB, Ridge-NoVR-NoBFS, Ridge-NoBFS-NoCB, Ridge-NoVR-NoCB, Ridge-NoVR, Ridge-NoBFS, Ridge-NoCB ,Ridge]
+
+baseline_params:
+  Ridge-NoVR-NoBFS-NoCB:
+    ablate_variance_reduction: true
+    ablate_boundary_focused_sampling: true
+    ablate_confidence_budgeting: true
+
+  Ridge-NoVR-NoBFS:
+    ablate_variance_reduction: true
+    ablate_boundary_focused_sampling: true
+    ablate_confidence_budgeting: false
+
+
+  Ridge-NoBFS-NoCB:
+    ablate_variance_reduction: false
+    ablate_boundary_focused_sampling: true
+    ablate_confidence_budgeting: true
+
+
+  Ridge-NoVR-NoCB:
+    ablate_variance_reduction: true
+    ablate_boundary_focused_sampling: false
+    ablate_confidence_budgeting: true
+
+  Ridge-NoVR:
+    ablate_variance_reduction: true
+    ablate_boundary_focused_sampling: false
+    ablate_confidence_budgeting: false
+
+  Ridge-NoBFS:
+    ablate_variance_reduction: false
+    ablate_boundary_focused_sampling: true
+    ablate_confidence_budgeting: false
+
+  Ridge-NoCB:
+    ablate_variance_reduction: false
+    ablate_boundary_focused_sampling: false
+    ablate_confidence_budgeting: true

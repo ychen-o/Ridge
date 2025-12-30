@@ -1,0 +1,7 @@
+/data/
+/results/
+/scripts/
+
+.ipynb_checkpoints/
+__pycache__/
+

@@ -1,0 +1,23 @@
+experiment:
+  name: proxy_corr
+  seeds: [0]
+  k: 50
+  rho: 0.95
+  delta: 0.01
+  costs: data/costs.csv
+  oracle_ratio: 0.05
+  frames_per_win: 300
+
+
+  
+  sweep_proxy_corr: [0.40, 0.50, 0.60, 0.70, 0.80, 0.95]
+
+
+datasets:
+  - { name: jackson-town-square, path: data/jackson-town-square.csv}
+  - { name: amsterdam, path: data/amsterdam.csv}
+  - { name: taipei-hires, path: data/taipei-hires.csv}
+  - { name: venice-rialto, path: data/venice-rialto.csv}
+  - { name: venice-grand-canal, path: data/venice-grand-canal.csv}
+  
+baselines: [Ridge]

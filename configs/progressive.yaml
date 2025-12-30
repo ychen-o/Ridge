@@ -1,0 +1,27 @@
+experiment:
+  name: progressive
+  seeds: [0]
+  k: 50
+  rho: 0.95
+  delta: 0.01
+  costs: data/costs.csv
+  oracle_ratio: 0.05
+  frames_per_win: 300
+
+  checkpoints: [0.0025,0.005,0.01,0.02,0.03,0.04,0.05] 
+
+datasets:
+  - { name: jackson-town-square, path: data/jackson-town-square.csv}
+  - { name: amsterdam, path: data/amsterdam.csv}
+  - { name: taipei-hires, path: data/taipei-hires.csv}
+  - { name: venice-rialto, path: data/venice-rialto.csv}
+  - { name: venice-grand-canal, path: data/venice-grand-canal.csv}
+
+baselines: [ Ridge-NoVR-NoBFS-NoCB, Ridge] 
+
+baseline_params:
+  Ridge-NoVR-NoBFS-NoCB:
+    ablate_variance_reduction: true
+    ablate_boundary_focused_sampling: true
+    ablate_confidence_budgeting: true
+
